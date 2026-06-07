@@ -31,10 +31,10 @@ npm install
 La URL base del backend se configura con `VITE_API_BASE_URL`.
 
 ```bash
-VITE_API_BASE_URL=http://localhost:5000 npm run dev
+VITE_API_BASE_URL=http://localhost:5051 npm run dev
 ```
 
-Si no se define, la aplicacion usa `http://localhost:5000`.
+El archivo `.env` incluido apunta a `http://localhost:5051`. Si no se define la variable, la aplicacion usa `http://localhost:5000`.
 
 ## Generar Cliente OpenAPI
 
