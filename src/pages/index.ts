@@ -1,3 +1,4 @@
+export * from './AccountCreatePage';
 export * from './AccountsPage';
 export * from './AuditPage';
 export * from './DashboardPage';

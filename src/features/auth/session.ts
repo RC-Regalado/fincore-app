@@ -6,7 +6,7 @@ export type AuthSession = {
   accessToken: string;
   tokenType?: string | null;
   expiresAt?: string;
-  userName: string;
+  accountNumber: string;
 };
 
 export function getSession(): AuthSession | null {
@@ -23,7 +23,7 @@ export function getSession(): AuthSession | null {
   }
 }
 
-export function saveSession(token: TokenResponse, userName: string): AuthSession {
+export function saveSession(token: TokenResponse, accountNumber: string): AuthSession {
   if (!token.accessToken) {
     throw new Error('Token invalido.');
   }
@@ -32,7 +32,7 @@ export function saveSession(token: TokenResponse, userName: string): AuthSession
     accessToken: token.accessToken,
     tokenType: token.tokenType,
     expiresAt: token.expiresAt,
-    userName,
+    accountNumber,
   };
   sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
   return session;

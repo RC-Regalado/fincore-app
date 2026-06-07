@@ -17,5 +17,6 @@
 export interface UpdateAccountRequest {
     'accountNumber'?: string | null;
     'name'?: string | null;
+    'password'?: string | null;
 }
 

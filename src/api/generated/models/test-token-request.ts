@@ -15,6 +15,8 @@
 
 
 export interface TestTokenRequest {
+    'accountNumber'?: string | null;
+    'password'?: string | null;
     'userName'?: string | null;
 }
 

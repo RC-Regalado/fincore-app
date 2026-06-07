@@ -2,11 +2,14 @@ import { authApi } from '../../api/client';
 import { saveSession } from './session';
 
 export type LoginInput = {
-  userName: string;
+  accountNumber: string;
   password: string;
 };
 
 export async function login(input: LoginInput) {
-  const response = await authApi.apiAuthTestTokenPost({ userName: input.userName });
-  return saveSession(response.data, input.userName);
+  const response = await authApi.apiAuthTestTokenPost({
+    accountNumber: input.accountNumber,
+    password: input.password,
+  });
+  return saveSession(response.data, input.accountNumber);
 }

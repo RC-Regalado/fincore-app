@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **accountNumber** | **string** |  | [optional] [default to undefined]
 **name** | **string** |  | [optional] [default to undefined]
 **balance** | **number** |  | [optional] [default to undefined]
+**password** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -18,6 +19,7 @@ const instance: CreateAccountRequest = {
     accountNumber,
     name,
     balance,
+    password,
 };
 ```
 

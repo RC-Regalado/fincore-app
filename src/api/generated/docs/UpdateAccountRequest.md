@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **accountNumber** | **string** |  | [optional] [default to undefined]
 **name** | **string** |  | [optional] [default to undefined]
+**password** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -16,6 +17,7 @@ import { UpdateAccountRequest } from './api';
 const instance: UpdateAccountRequest = {
     accountNumber,
     name,
+    password,
 };
 ```
 

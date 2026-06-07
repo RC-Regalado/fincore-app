@@ -18,5 +18,6 @@ export interface CreateAccountRequest {
     'accountNumber'?: string | null;
     'name'?: string | null;
     'balance'?: number;
+    'password'?: string | null;
 }
 

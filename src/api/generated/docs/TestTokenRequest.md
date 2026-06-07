@@ -5,6 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**accountNumber** | **string** |  | [optional] [default to undefined]
+**password** | **string** |  | [optional] [default to undefined]
 **userName** | **string** |  | [optional] [default to undefined]
 
 ## Example
@@ -13,6 +15,8 @@ Name | Type | Description | Notes
 import { TestTokenRequest } from './api';
 
 const instance: TestTokenRequest = {
+    accountNumber,
+    password,
     userName,
 };
 ```

@@ -42,7 +42,7 @@ export function AppShell() {
             Fincore
           </Typography>
           <Typography variant="body2" sx={{ mr: 2 }}>
-            {session?.userName}
+            {session?.accountNumber}
           </Typography>
           <IconButton color="inherit" onClick={logout} aria-label="Cerrar sesion">
             <LogoutIcon />

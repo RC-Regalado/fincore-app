@@ -43,7 +43,7 @@ export function TransactionDetailPage() {
       return;
     }
 
-    const input = { user: session?.userName };
+    const input = { user: session?.accountNumber };
     const options = { onSuccess: () => setAction(null) };
     if (action === 'complete') {
       mutations.completeTransaction.mutate({ id, input }, options);

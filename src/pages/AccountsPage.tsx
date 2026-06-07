@@ -27,6 +27,7 @@ import {
 } from '@mui/material';
 import { useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 import { z } from 'zod';
 import { AccountStatus, type AccountResponse } from '../api/generated';
 import { ConfirmDialog } from '../components/ConfirmDialog';
@@ -39,11 +40,13 @@ const accountSchema = z.object({
   accountNumber: z.string().min(1, 'Numero es obligatorio.'),
   name: z.string().min(1, 'Nombre es obligatorio.'),
   balance: z.coerce.number().min(0, 'Balance debe ser mayor o igual a cero.').optional(),
+  password: z.string().optional(),
 });
 
 type AccountForm = z.infer<typeof accountSchema>;
 
 export function AccountsPage() {
+  const navigate = useNavigate();
   const [page, setPage] = useState(0);
   const [pageSize, setPageSize] = useState(10);
   const [nameFilter, setNameFilter] = useState('');
@@ -57,44 +60,41 @@ export function AccountsPage() {
 
   const form = useForm<AccountForm>({
     resolver: zodResolver(accountSchema),
-    defaultValues: { accountNumber: '', name: '', balance: 0 },
+    defaultValues: { accountNumber: '', name: '', balance: 0, password: '' },
   });
-
-  const openCreate = () => {
-    setEditingAccount(null);
-    form.reset({ accountNumber: '', name: '', balance: 0 });
-    setDialogOpen(true);
-  };
 
   const openEdit = (account: AccountResponse) => {
     setEditingAccount(account);
-    form.reset({ accountNumber: account.accountNumber ?? '', name: account.name ?? '', balance: account.balance ?? 0 });
+    form.reset({ accountNumber: account.accountNumber ?? '', name: account.name ?? '', balance: account.balance ?? 0, password: '' });
     setDialogOpen(true);
   };
 
   const onSubmit = form.handleSubmit((values) => {
     if (editingAccount?.id) {
       mutations.updateAccount.mutate(
-        { id: editingAccount.id, input: { accountNumber: values.accountNumber, name: values.name } },
+        {
+          id: editingAccount.id,
+          input: {
+            accountNumber: values.accountNumber,
+            name: values.name,
+            password: values.password || null,
+          },
+        },
         { onSuccess: () => setDialogOpen(false) },
       );
       return;
     }
 
-    mutations.createAccount.mutate(
-      { accountNumber: values.accountNumber, name: values.name, balance: values.balance ?? 0 },
-      { onSuccess: () => setDialogOpen(false) },
-    );
   });
 
-  const mutationError = mutations.createAccount.error ?? mutations.updateAccount.error ?? mutations.deactivateAccount.error;
+  const mutationError = mutations.updateAccount.error ?? mutations.deactivateAccount.error;
   const rows = data?.items ?? [];
 
   return (
     <Stack spacing={3}>
       <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" spacing={2}>
         <Typography variant="h4">Cuentas</Typography>
-        <Button startIcon={<AddIcon />} variant="contained" onClick={openCreate}>
+        <Button startIcon={<AddIcon />} variant="contained" onClick={() => navigate('/accounts/new')}>
           Crear
         </Button>
       </Stack>
@@ -180,7 +180,7 @@ export function AccountsPage() {
       </TableContainer>
 
       <Dialog open={isDialogOpen} onClose={() => setDialogOpen(false)} maxWidth="sm" fullWidth>
-        <DialogTitle>{editingAccount ? 'Editar cuenta' : 'Crear cuenta'}</DialogTitle>
+        <DialogTitle>Editar cuenta</DialogTitle>
         <Box component="form" onSubmit={onSubmit}>
           <DialogContent>
             <Stack spacing={2}>
@@ -198,21 +198,19 @@ export function AccountsPage() {
                   <TextField {...field} label="Nombre" error={Boolean(fieldState.error)} helperText={fieldState.error?.message} />
                 )}
               />
-              {!editingAccount ? (
-                <Controller
-                  name="balance"
-                  control={form.control}
-                  render={({ field, fieldState }) => (
-                    <TextField
-                      {...field}
-                      label="Balance"
-                      type="number"
-                      error={Boolean(fieldState.error)}
-                      helperText={fieldState.error?.message}
-                    />
-                  )}
-                />
-              ) : null}
+              <Controller
+                name="password"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <TextField
+                    {...field}
+                    label="Nueva contrasena"
+                    type="password"
+                    error={Boolean(fieldState.error)}
+                    helperText={fieldState.error?.message}
+                  />
+                )}
+              />
             </Stack>
           </DialogContent>
           <DialogActions>

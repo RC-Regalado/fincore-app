@@ -3,15 +3,15 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Box, Button, Paper, Stack, TextField, Typography } from '@mui/material';
 import { useMutation } from '@tanstack/react-query';
 import { Controller, useForm } from 'react-hook-form';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { z } from 'zod';
 import { ErrorAlert } from '../components/ErrorAlert';
 import { useAuth } from '../features/auth/AuthProvider';
 import { login } from '../features/auth/authService';
 
 const loginSchema = z.object({
-  userName: z.string().min(1, 'Usuario es obligatorio.'),
-  password: z.string().min(1, 'Password es obligatorio.'),
+  accountNumber: z.string().min(1, 'Numero de cuenta es obligatorio.'),
+  password: z.string().min(1, 'Contrasena es obligatoria.'),
 });
 
 type LoginForm = z.infer<typeof loginSchema>;
@@ -25,7 +25,7 @@ export function LoginPage() {
 
   const { control, handleSubmit } = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { userName: '', password: '' },
+    defaultValues: { accountNumber: '', password: '' },
   });
 
   const mutation = useMutation({
@@ -54,10 +54,17 @@ export function LoginPage() {
           <ErrorAlert error={mutation.error} />
           <Stack component="form" spacing={2} onSubmit={handleSubmit((values) => mutation.mutate(values))}>
             <Controller
-              name="userName"
+              name="accountNumber"
               control={control}
               render={({ field, fieldState }) => (
-                <TextField {...field} label="Usuario" error={Boolean(fieldState.error)} helperText={fieldState.error?.message} autoFocus />
+                <TextField
+                  {...field}
+                  label="Numero de cuenta"
+                  placeholder="ACC-001"
+                  error={Boolean(fieldState.error)}
+                  helperText={fieldState.error?.message}
+                  autoFocus
+                />
               )}
             />
             <Controller
@@ -66,7 +73,7 @@ export function LoginPage() {
               render={({ field, fieldState }) => (
                 <TextField
                   {...field}
-                  label="Password"
+                  label="Contrasena"
                   type="password"
                   error={Boolean(fieldState.error)}
                   helperText={fieldState.error?.message}

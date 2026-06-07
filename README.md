@@ -66,7 +66,7 @@ npm run build
 
 ## Autenticacion
 
-El contrato disponible expone `POST /api/auth/test-token` con `TestTokenRequest.userName`. La pantalla solicita usuario y password porque es parte del flujo de UI, pero solo envia `userName`, ya que el contrato no define un campo de password.
+El contrato disponible expone `POST /api/auth/test-token` con `TestTokenRequest.accountNumber` y `TestTokenRequest.password`. La pantalla de login envia ambos campos al cliente OpenAPI generado.
 
 El JWT se guarda en `sessionStorage`. Ante respuestas `401`, el interceptor limpia la sesion y redirige a `/login`.
 
